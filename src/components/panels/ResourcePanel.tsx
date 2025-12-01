@@ -5,9 +5,13 @@ import { AssetLoader } from '../../utils/assetLoader';
 import { Clock, Scroll, Sparkles } from 'lucide-react';
 
 const FALLBACK_ICONS: Record<string, any> = {
-    time: Clock,
-    threads: Sparkles,
-    stories: Scroll,
+    cp: Sparkles,
+    pp: Clock,
+    rp: Sparkles,
+    qm: Sparkles,
+    ie: Sparkles,
+    da: Scroll,
+    pm: Sparkles,
 };
 
 export function ResourcePanel() {

@@ -11,7 +11,11 @@ export interface Producer {
     description: string;
     cost: Record<string, number>; // Resource ID -> Amount
     production: Record<string, number>; // Resource ID -> Amount per sec
-    costScaling: number;
+    costScaling: number; // Default scaling
+    costScalings?: Record<string, number>; // Per-resource scaling overrides
+    costPolynomial?: number; // Polynomial factor for late game (p * n^2)
+    phase: number;
+    category: string;
 }
 
 export interface Upgrade {
@@ -21,12 +25,18 @@ export interface Upgrade {
     cost: Record<string, number>;
     effect: (state: GameState) => Partial<GameState>;
     trigger?: (state: GameState) => boolean;
+    phase: number;
+    category?: string;
 }
 
 export interface GameState {
     resources: Record<string, number>;
     producers: Record<string, number>; // Producer ID -> Count
     upgrades: string[]; // IDs of purchased upgrades
+    multipliers: {
+        producers: Record<string, number>; // Producer ID -> Multiplier
+        resources: Record<string, number>; // Resource ID -> Multiplier (e.g. for click)
+    };
 
     // Actions
     addResource: (id: string, amount: number) => void;
@@ -36,4 +46,5 @@ export interface GameState {
 
     // Meta
     lastSaveTime: number;
+    phase: number;
 }

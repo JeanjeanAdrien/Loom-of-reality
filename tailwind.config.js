@@ -9,21 +9,31 @@ export default {
       colors: {
         // Cosmic Palette
         void: {
-          950: '#020204', // Deepest black
-          900: '#0a0a12', // Background base
-          800: '#141428', // Panel bg
+          950: '#0a0d10', // Deep black-blue background
+          900: '#0f1216', // Panel bg
+          800: '#1a1d24', // Card bg
         },
         starlight: {
           100: '#eef2ff', // Text primary
-          400: '#94a3b8', // Text secondary
+          300: '#cbd5e1', // Text secondary
+          500: '#64748b', // Text muted
         },
+        neon: {
+          cyan: '#3edbf0', // Compute
+          yellow: '#ffe066', // Robotics
+          magenta: '#ff69f9', // Duality
+          green: '#21ff8b', // Biology
+          purple: '#bb55ff', // Reality
+          white: '#f0f0f0', // Transcendence
+        },
+        // Legacy support (can remove later if unused)
         nebula: {
-          400: '#a78bfa', // Purple accent
+          400: '#a78bfa',
           500: '#8b5cf6',
           600: '#7c3aed',
         },
         gold: {
-          400: '#facc15', // Gold accent
+          400: '#facc15',
           500: '#eab308',
         },
         cosmic: {
